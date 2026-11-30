@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 395" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0b1720"/>
+    </marker>
+    <style>
+      .box{fill:#ffffff;stroke:#0b1720;stroke-width:1.4}
+      .atem{fill:#f1f5f9;stroke:#0b1720;stroke-width:2}
+      .pc{fill:#e8f6fd;stroke:#4BB9EA;stroke-width:2}
+      .cloud{fill:#e7f5f1;stroke:#11977c;stroke-width:2}
+      .inner{fill:#ffffff;stroke:#94a3b8;stroke-width:1.1}
+      .group{fill:none;stroke:#94a3b8;stroke-width:1.3;stroke-dasharray:5 4}
+      .port{fill:#0b1720}
+      .off{fill:#cbd5e1}
+      .t{fill:#0b1720;text-anchor:middle;font-weight:700}
+      .s{fill:#475569;font-size:11px;text-anchor:middle}
+      .w{fill:#ffffff;text-anchor:middle;font-size:10px;font-weight:700}
+      .wo{fill:#64748b;text-anchor:middle;font-size:10px;font-weight:700}
+      .g{fill:#64748b;font-size:11px;font-weight:700;letter-spacing:.5px}
+      .l{fill:#334155;font-size:10.5px}
+      .v{stroke:#0b1720;stroke-width:1.7;fill:none;marker-end:url(#a)}
+      .au{stroke:#11977c;stroke-width:1.8;fill:none;stroke-dasharray:6 4;marker-end:url(#a)}
+      .net{stroke:#4BB9EA;stroke-width:1.8;fill:none;stroke-dasharray:2 4;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect class="atem" x="10" y="260" width="130" height="60" rx="8"/>
+  <text class="t" x="75.0" y="287.0" font-size="13">ATEM</text>
+  <text class="s" x="75.0" y="302.0">USB-C</text>
+  <rect class="group" x="160" y="20" width="410" height="330" rx="12"/>
+  <text class="g" x="174" y="38">PC LINTO OU PC DE SECOURS</text>
+  <rect class="pc" x="180" y="50" width="370" height="70" rx="8"/>
+  <text class="t" x="365.0" y="82.0" font-size="13">Chrome</text>
+  <text class="s" x="365.0" y="97.0">page publique de la session LinTO</text>
+  <rect class="box" x="180" y="150" width="370" height="185" rx="8"/>
+  <text class="t" x="365" y="170">OBS Studio</text>
+  <rect class="inner" x="195" y="185" width="160" height="60" rx="8"/>
+  <text class="t" x="275.0" y="212.0" font-size="12">Capture fenêtre</text>
+  <text class="s" x="275.0" y="227.0">Chrome, recadrée</text>
+  <rect class="inner" x="195" y="260" width="160" height="60" rx="8"/>
+  <text class="t" x="275.0" y="287.0" font-size="12">Image + son</text>
+  <text class="s" x="275.0" y="302.0">de l'ATEM</text>
+  <rect class="inner" x="395" y="195" width="140" height="34" rx="8"/>
+  <text class="t" x="465.0" y="216.0" font-size="11.5">Streaming SRT</text>
+  <rect class="inner" x="395" y="240" width="140" height="34" rx="8"/>
+  <text class="t" x="465.0" y="261.0" font-size="11.5">Projecteur</text>
+  <rect class="inner" x="395" y="285" width="140" height="34" rx="8"/>
+  <text class="t" x="465.0" y="306.0" font-size="11.5">Enregistrement</text>
+  <path d="M355 215 H375 V302 M355 290 H375" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+  <path class="v" d="M375 212 H395"/>
+  <path class="v" d="M375 257 H395"/>
+  <path class="v" d="M375 302 H395"/>
+  <path class="v" d="M140 290 H195"/>
+  <path class="v" d="M275 120 V185"/>
+  <text class="l" x="281" y="140">capture</text>
+  <rect class="cloud" x="610" y="50" width="180" height="70" rx="8"/>
+  <text class="t" x="700.0" y="82.0" font-size="15">LinTO Studio</text>
+  <text class="s" x="700.0" y="97.0">session du jour</text>
+  <path class="au" d="M535 212 H585 V100 H610"/>
+  <text class="l" x="590" y="160">son</text>
+  <path class="net" d="M610 70 H550"/>
+  <rect class="box" x="610" y="240" width="180" height="34" rx="8"/>
+  <text class="t" x="700.0" y="261.0" font-size="12">Vidéoprojecteur</text>
+  <rect class="box" x="610" y="285" width="180" height="34" rx="8"/>
+  <text class="t" x="700.0" y="306.0" font-size="12">Fichier MKV</text>
+  <path class="v" d="M535 257 H610"/>
+  <path class="v" d="M535 302 H610"/>
+  <line class="v" x1="10" y1="380" x2="40" y2="380" style="marker-end:none"/>
+  <text class="l" x="46" y="384">image</text>
+  <line class="au" x1="105" y1="380" x2="135" y2="380" style="marker-end:none"/>
+  <text class="l" x="141" y="384">son</text>
+  <line class="net" x1="200" y1="380" x2="230" y2="380" style="marker-end:none"/>
+  <text class="l" x="236" y="384">sous-titres</text>
+</svg>

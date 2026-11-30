@@ -18,7 +18,6 @@ mkdir -p build dist
 pandoc src/guide.md \
   --from markdown+task_lists+fenced_divs \
   --standalone --embed-resources --resource-path=src \
-  --toc --toc-depth=2 \
   --css src/style.css \
   --template src/template.html \
   --metadata pagetitle="Guide de prestation LinTO" \

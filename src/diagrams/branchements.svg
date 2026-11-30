@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0b1720"/>
+    </marker>
+    <style>
+      .box{fill:#ffffff;stroke:#0b1720;stroke-width:1.4}
+      .atem{fill:#f1f5f9;stroke:#0b1720;stroke-width:2}
+      .pc{fill:#e8f6fd;stroke:#4BB9EA;stroke-width:2}
+      .cloud{fill:#e7f5f1;stroke:#11977c;stroke-width:2}
+      .inner{fill:#ffffff;stroke:#94a3b8;stroke-width:1.1}
+      .group{fill:none;stroke:#94a3b8;stroke-width:1.3;stroke-dasharray:5 4}
+      .port{fill:#0b1720}
+      .off{fill:#cbd5e1}
+      .t{fill:#0b1720;text-anchor:middle;font-weight:700}
+      .s{fill:#475569;font-size:11px;text-anchor:middle}
+      .w{fill:#ffffff;text-anchor:middle;font-size:10px;font-weight:700}
+      .wo{fill:#64748b;text-anchor:middle;font-size:10px;font-weight:700}
+      .g{fill:#64748b;font-size:11px;font-weight:700;letter-spacing:.5px}
+      .l{fill:#334155;font-size:10.5px}
+      .v{stroke:#0b1720;stroke-width:1.7;fill:none;marker-end:url(#a)}
+      .au{stroke:#11977c;stroke-width:1.8;fill:none;stroke-dasharray:6 4;marker-end:url(#a)}
+      .net{stroke:#4BB9EA;stroke-width:1.8;fill:none;stroke-dasharray:2 4;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect class="box" x="20" y="20" width="150" height="50" rx="8"/>
+  <text class="t" x="95.0" y="42.0" font-size="13">Source vidéo</text>
+  <text class="s" x="95.0" y="57.0">caméra ou PC orateur</text>
+  <rect class="box" x="200" y="20" width="150" height="50" rx="8"/>
+  <text class="t" x="275.0" y="42.0" font-size="13">Son de la salle</text>
+  <text class="s" x="275.0" y="57.0">console ou micro</text>
+  <rect class="atem" x="20" y="120" width="440" height="90" rx="10"/>
+  <text class="g" x="32" y="138">ATEM MINI PRO : FACE ARRIÈRE</text>
+  <rect class="port" x="27.0" y="160" width="50" height="30" rx="4"/>
+  <text class="w" x="52" y="179">12 V</text>
+  <rect class="off" x="87.0" y="160" width="50" height="30" rx="4"/>
+  <text class="wo" x="112" y="179">ETHERNET</text>
+  <rect class="port" x="147.0" y="160" width="50" height="30" rx="4"/>
+  <text class="w" x="172" y="179">USB-C</text>
+  <rect class="off" x="207.0" y="160" width="50" height="30" rx="4"/>
+  <text class="wo" x="232" y="179">HDMI OUT</text>
+  <rect class="port" x="267.0" y="160" width="50" height="30" rx="4"/>
+  <text class="w" x="292" y="179">HDMI 1</text>
+  <rect class="off" x="322.0" y="160" width="20" height="30" rx="4"/>
+  <text class="wo" x="332" y="179">2</text>
+  <rect class="off" x="347.0" y="160" width="20" height="30" rx="4"/>
+  <text class="wo" x="357" y="179">3</text>
+  <rect class="off" x="372.0" y="160" width="20" height="30" rx="4"/>
+  <text class="wo" x="382" y="179">4</text>
+  <rect class="port" x="397.0" y="160" width="50" height="30" rx="4"/>
+  <text class="w" x="422" y="179">MIC 1</text>
+  <path class="v" d="M95 70 V95 H292 V160"/>
+  <text class="l" x="298" y="110">HDMI</text>
+  <path class="au" d="M275 70 V85 H422 V160"/>
+  <text class="l" x="428" y="110">jack 3,5</text>
+  <rect class="box" x="20" y="250" width="90" height="46" rx="8"/>
+  <text class="t" x="65.0" y="270.0" font-size="12">Secteur</text>
+  <text class="s" x="65.0" y="285.0">bloc 12 V</text>
+  <path d="M52 250 V190" stroke="#94a3b8" stroke-width="1.7" fill="none"/>
+  <rect class="pc" x="510" y="120" width="270" height="90" rx="8"/>
+  <text class="t" x="645.0" y="155.0" font-size="15">PC LinTO</text>
+  <text class="s" x="645.0" y="170.0">LinTO Live</text>
+  <text class="s" x="645.0" y="184.0">caméra + micro « Blackmagic Design »</text>
+  <path class="v" d="M172 190 V230 H645 V210"/>
+  <text class="l" x="330" y="225">USB-C (câble USB 3) : image + son</text>
+  <rect class="cloud" x="510" y="20" width="270" height="50" rx="8"/>
+  <text class="t" x="645.0" y="42.0" font-size="13">Internet</text>
+  <text class="s" x="645.0" y="57.0">câble Ethernet (ou 4G/5G)</text>
+  <path class="net" d="M645 70 V120" style="marker-start:url(#a)"/>
+  <rect class="box" x="510" y="270" width="125" height="50" rx="8"/>
+  <text class="t" x="572.5" y="292.0" font-size="12">Vidéoprojecteur</text>
+  <text class="s" x="572.5" y="307.0">HDMI</text>
+  <rect class="box" x="655" y="270" width="125" height="50" rx="8"/>
+  <text class="t" x="717.5" y="292.0" font-size="12">Casque</text>
+  <text class="s" x="717.5" y="307.0">retour audio</text>
+  <path class="v" d="M572 210 V270"/>
+  <path class="au" d="M718 210 V270"/>
+  <line class="v" x1="20" y1="335" x2="50" y2="335" style="marker-end:none"/>
+  <text class="l" x="56" y="339">vidéo</text>
+  <line class="au" x1="115" y1="335" x2="145" y2="335" style="marker-end:none"/>
+  <text class="l" x="151" y="339">audio</text>
+  <line class="net" x1="210" y1="335" x2="240" y2="335" style="marker-end:none"/>
+  <text class="l" x="246" y="339">réseau</text>
+</svg>
