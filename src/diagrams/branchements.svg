@@ -65,7 +65,7 @@
   <text class="l" x="330" y="225">USB-C (câble USB 3) : image + son</text>
   <rect class="cloud" x="510" y="20" width="270" height="50" rx="8"/>
   <text class="t" x="645.0" y="42.0" font-size="13">Internet</text>
-  <text class="s" x="645.0" y="57.0">câble Ethernet (ou 4G/5G)</text>
+  <text class="s" x="645.0" y="57.0">câble Ethernet</text>
   <path class="net" d="M645 70 V120" style="marker-start:url(#a)"/>
   <rect class="box" x="510" y="270" width="125" height="50" rx="8"/>
   <text class="t" x="572.5" y="292.0" font-size="12">Vidéoprojecteur</text>

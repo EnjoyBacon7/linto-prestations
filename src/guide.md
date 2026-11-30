@@ -18,27 +18,22 @@ vidéoprojecteur.
 | **Sans LinTO Live** : OBS + LinTO Studio | LinTO Live ne fonctionne pas |
 | **Sans réseau** | LinTO injoignable : on enregistre, on transcrit après |
 
-::: note
-LinTO ne transcrit que le son qu'il reçoit. Un bon son = une bonne transcription.
-:::
-
 # Matériel
 
 | Qté | Élément |
 |---|--------------------------------------------------|
 | 1 | ATEM Mini Pro + alimentation 12 V |
-| 1 | PC LinTO : Mac Apple Silicon ou Ubuntu 24.04+, LinTO Live et OBS installés |
+| 1 | PC LinTO |
 | 1 | Câble USB-C, USB 3 (données) |
 | 2 | Câbles HDMI : source → ATEM, PC → vidéoprojecteur (+ adaptateur USB-C → HDMI si besoin) |
 | 1 | Câble audio vers jack 3,5 mm stéréo (+ adaptateurs XLR / jack 6,35) |
 | 1 | Casque |
 | 1 | Câble Ethernet (+ adaptateur USB-C → RJ45) |
-| 1 | Routeur 4G/5G (secours réseau) |
 | 1 | Clé USB exFAT (mode sans réseau) |
 | 1 | Multiprise |
 
 **Réseau :** le son part vers LinTO en **SRT (UDP)**. Vérifier que le réseau du lieu laisse passer
-l'UDP sortant ; sinon, routeur 4G/5G.
+l'UDP sortant.
 
 # Branchements
 
@@ -56,11 +51,7 @@ l'UDP sortant ; sinon, routeur 4G/5G.
 
 # Logiciels
 
-![LinTO Live pilote un OBS embarqué et invisible](diagrams/logiciel-linto-live.svg)
-
-- LinTO Live reçoit l'image et le son de l'ATEM (*Blackmagic Design*).
-- Le son part vers LinTO ; les sous-titres reviennent et sont incrustés sur l'image.
-- Sorties : vidéoprojecteur, enregistrement ou diffusion, caméra virtuelle.
+![LinTO Live : entrées et sorties](diagrams/logiciel-linto-live.svg)
 
 # Réglages
 
@@ -96,10 +87,10 @@ Enregistrer la configuration (*Fichier › Enregistrer sous…*) pour la recharg
 | Sous-titres seuls | Bouton sous-titres : bande à poser par-dessus des diapositives |
 | Enregistrement | *Enregistrer le direct* (MKV, sous-titres incrustés) |
 | Diffusion | *Diffuser en ligne* (RTMP). Exclut l'enregistrement |
-| Visio | *Caméra virtuelle* (« OBS Virtual Camera ») |
+| Visio | *Caméra virtuelle* |
 | Transcription | Après *Arrêter* : *Exporter…* (texte, SRT, WebVTT) |
 
-# Préparer la transcription
+# Préparer la transcription {.page}
 
 À faire **la veille au plus tard**, sur le compte utilisé le jour J
 (rôle **Gestionnaire de réunion**).
@@ -185,7 +176,7 @@ sous-titres.
 | Problème | Solution |
 |-------------------------|---------------------------------------------|
 | Pas de *Blackmagic Design* | Brancher l'ATEM, puis relancer LinTO Live. Changer de câble USB. |
-| LinTO ne reçoit pas le son | UDP bloqué : passer en 4G/5G. |
+| LinTO ne reçoit pas le son | UDP bloqué : changer de réseau. |
 | Son reçu, pas de sous-titres | Vérifier MIC 1 sur ON et le micro choisi ; écouter au casque. |
 | Transcription mauvaise | Micro plus près, HDMI 1 sur OFF, pas de musique. |
 | Sous-titres instables | Monter le lissage. |

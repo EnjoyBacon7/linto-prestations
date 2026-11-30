@@ -81,7 +81,7 @@ b += f'  <path d="M52 250 V190" stroke="{GREY}" stroke-width="1.7" fill="none"/>
 # PC
 b += box(510, 120, 270, 90, 'PC LinTO', ['LinTO Live', 'caméra + micro « Blackmagic Design »'], cls='pc', size=15)
 b += path('M172 190 V230 H645 V210') + txt(330, 225, 'USB-C (câble USB 3) : image + son')
-b += box(510, 20, 270, 50, 'Internet', ['câble Ethernet (ou 4G/5G)'], cls='cloud')
+b += box(510, 20, 270, 50, 'Internet', ['câble Ethernet'], cls='cloud')
 b += path('M645 70 V120', 'net', both=True)
 b += box(510, 270, 125, 50, 'Vidéoprojecteur', ['HDMI'], size=12)
 b += box(655, 270, 125, 50, 'Casque', ['retour audio'], size=12)
@@ -89,32 +89,21 @@ b += path('M572 210 V270') + path('M718 210 V270', 'au')
 b += legend(20, 335, [('v', 'vidéo'), ('au', 'audio'), ('net', 'réseau')])
 svg('branchements.svg', 800, 350, b)
 
-# ---------- Logiciels : LinTO Live ----------
+# ---------- Logiciels : LinTO Live (boîte noire) ----------
 b = ''
-b += box(10, 260, 130, 60, 'ATEM', ['USB-C'], cls='atem')
-b += f'  <rect class="group" x="160" y="20" width="410" height="330" rx="12"/>\n' + txt(174, 38, 'PC LINTO', 'g')
-b += box(180, 50, 370, 70, 'LinTO Live', ['sessions, réglages, réception des sous-titres', 'pilote OBS (invisible, embarqué)'], cls='pc')
-b += f'  <rect class="box" x="180" y="150" width="370" height="185" rx="8"/>\n'
-b += f'  <text class="t" x="365" y="170">OBS embarqué</text>\n'
-b += box(195, 185, 160, 60, 'Bande de', ['sous-titres'], cls='inner', size=12)
-b += box(195, 260, 160, 60, 'Image + son', ['de l\'ATEM'], cls='inner', size=12)
-outs = [(185, 'Envoi du son'), (220, 'Projecteur'), (255, 'Enregistrement'), (290, 'Caméra virtuelle')]
-for y, t in outs:
-    b += box(395, y, 140, 30, t, cls='inner', size=11.5)
-b += f'  <path d="M355 215 H375 V305 M355 290 H375" stroke="{GREY}" stroke-width="1.5" fill="none"/>\n'
-for y, _ in outs:
-    b += path(f'M375 {y + 15} H395')
-b += path('M140 290 H195')
-b += path('M275 120 V185', 'net') + txt(281, 140, 'sous-titres')
-b += box(610, 50, 180, 70, 'LinTO', ['transcription', 'traductions'], cls='cloud', size=15)
-b += path('M535 200 H585 V100 H610', 'au') + txt(590, 160, 'son')
-b += path('M610 70 H550', 'net')
-b += box(610, 220, 180, 34, 'Vidéoprojecteur', size=12)
-b += box(610, 270, 180, 34, 'Fichier MKV / YouTube', size=12)
-b += box(610, 320, 180, 34, 'Zoom / Teams / Visio', size=12)
-b += path('M535 235 H560 V237 H610') + path('M535 270 H570 V287 H610') + path('M535 305 H555 V337 H610')
-b += legend(10, 380, [('v', 'image'), ('au', 'son'), ('net', 'sous-titres')])
-svg('logiciel-linto-live.svg', 800, 395, b)
+b += box(10, 110, 150, 60, 'ATEM', ['image + son (USB-C)'], cls='atem')
+b += box(250, 80, 260, 120, 'LinTO Live', ['PC LinTO'], cls='pc', size=17)
+b += box(250, 0 + 5, 260, 45, 'LinTO', ['transcription, traductions'], cls='cloud')
+b += path('M160 140 H250')
+b += path('M340 80 V50', 'au') + txt(300, 70, 'son')
+b += path('M420 50 V80', 'net') + txt(426, 70, 'sous-titres')
+outs = ['Vidéoprojecteur', 'Enregistrement / diffusion', 'Caméra virtuelle (visio)']
+for i, t_ in enumerate(outs):
+    y = 85 + i * 40
+    b += box(590, y, 200, 30, t_, size=11.5)
+    b += path(f'M510 {140 + (i - 1) * 25} H550 V{y + 15} H590')
+b += legend(10, 230, [('v', 'vidéo'), ('au', 'son'), ('net', 'sous-titres')])
+svg('logiciel-linto-live.svg', 800, 245, b)
 
 # ---------- Logiciels : secours OBS ----------
 b = ''
