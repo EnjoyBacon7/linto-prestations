@@ -81,9 +81,24 @@ pour le PC LinTO. Le prévoir dès le repérage plutôt que le découvrir le jou
 
 ## Câblage
 
-![Câblage du mode nominal](diagrams/nominal.svg)
+### Vue d'ensemble
 
-**Ordre de branchement conseillé :** ATEM sous tension → sources HDMI → écran de régie → micro /
+![Câblage du mode nominal : qui envoie quoi à qui](diagrams/nominal.svg)
+
+### Branchements de l'ATEM Mini Pro
+
+Chaque prise de la face arrière, ce qui s'y branche et avec quel câble. Les entrées sont en
+haut, les sorties en bas.
+
+![Face arrière de l'ATEM Mini Pro en mode nominal](diagrams/branchements-atem.svg)
+
+### Branchements du PC LinTO
+
+![Prises du PC LinTO en mode nominal](diagrams/branchements-pc.svg)
+
+### Ordre de branchement
+
+ATEM sous tension → sources HDMI → écran de régie → micro /
 console → USB-C vers le PC LinTO → seulement ensuite, lancer LinTO Live (la caméra « Blackmagic
 Design » doit exister quand l'application liste les périphériques).
 
@@ -115,6 +130,24 @@ Ce qui part vers LinTO est le **son du programme** de l'ATEM (sortie USB). Le mi
 caméras est à couper dans l'ATEM : il ajoute la réverbération de la salle et dégrade la
 transcription.
 :::
+
+## Logiciels
+
+Tout se passe dans **LinTO Live**, qui pilote un **OBS Studio embarqué** et invisible (sa
+configuration est séparée de celle d'un OBS déjà installé sur la machine). Personne n'a à ouvrir
+OBS : il fait le mélange image + sous-titres et produit toutes les sorties.
+
+![Logiciels du mode nominal : chemin du son, de l'image et des sous-titres](diagrams/logiciel-nominal.svg)
+
+1. OBS reçoit l'image et le son de l'ATEM (*Blackmagic Design*) et **envoie le son à la session
+   LinTO** en SRT.
+2. LinTO transcrit (et traduit), puis renvoie les **sous-titres** à LinTO Live, qui les lisse.
+3. LinTO Live fait dessiner la **bande de sous-titres** par le navigateur intégré à OBS, posée sur
+   l'image de l'ATEM dans la scène programme.
+4. OBS produit les sorties : fenêtre de sortie (vidéoprojecteur), enregistrement MKV ou diffusion
+   (relayée par LinTO Live, qui garde la clé de stream), caméra virtuelle.
+5. En parallèle, le public peut suivre la **page publique** de la session (QR code) sur son
+   téléphone, dans sa langue.
 
 ## Réglages de l'ATEM Mini Pro
 
@@ -339,6 +372,14 @@ nominal** : seul le logiciel du PC change.
 - Sur macOS, la configuration toute prête du dépôt `linto-obs-setup` (scènes « LinTO Live »,
   « Salle seule », « LinTO plein écran »).
 
+### Logiciels
+
+![Logiciels du secours A : OBS fait ce que faisait LinTO Live](diagrams/logiciel-secours-a.svg)
+
+Différences avec le mode nominal : OBS est ouvert et réglé à la main, et les sous-titres ne
+viennent plus directement de LinTO mais d'une **capture de la fenêtre Chrome** qui affiche la
+page publique de la session (pas de lissage, pas de réglage du nombre de lignes : on recadre).
+
 ### Entrées dans OBS
 
 | Source OBS | Réglage |
@@ -378,6 +419,17 @@ découpe la bande de texte et la pose en bas de l'image. Le vidéoprojecteur est
 **sur la sortie HDMI de l'ATEM**.
 
 ![Câblage du secours B](diagrams/secours-atem.svg)
+
+### Branchements de l'ATEM Mini Pro
+
+Seules deux prises changent par rapport au mode nominal : **HDMI 4** reçoit l'ordinateur de
+secours, **HDMI OUT** va au vidéoprojecteur.
+
+![Face arrière de l'ATEM Mini Pro en secours B](diagrams/branchements-atem-secours-b.svg)
+
+### Logiciels
+
+![Logiciels du secours B : le navigateur affiche, l'ATEM incruste](diagrams/logiciel-secours-b.svg)
 
 ### Câblage et entrées
 
