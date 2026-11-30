@@ -1,0 +1,82 @@
+/* Mise en page impression (A4) du guide. Rendu par Chrome headless, voir build.sh. */
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm 16mm;
+  @bottom-left { content: "LinTO : guide de prestation conférence"; font: 8pt "Helvetica Neue", Arial, sans-serif; color: #64748b; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Helvetica Neue", Arial, sans-serif; color: #64748b; }
+}
+@page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+
+:root {
+  --ink: #0f172a;
+  --muted: #475569;
+  --accent: #c2410c;
+  --accent-2: #1d4ed8;
+  --line: #cbd5e1;
+  --soft: #f1f5f9;
+}
+
+html { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10pt; color: var(--ink); line-height: 1.45; }
+body { margin: 0; max-width: none; padding: 0; }
+
+/* ---------- Couverture ---------- */
+#title-block-header {
+  height: 297mm; box-sizing: border-box; padding: 70mm 22mm 0 22mm;
+  background: linear-gradient(160deg, #fff7ed 0%, #ffffff 55%, #eff6ff 100%);
+  border-left: 12mm solid var(--accent);
+  break-after: page;
+}
+#title-block-header .title { font-size: 30pt; line-height: 1.15; margin: 0 0 8mm; color: var(--ink); letter-spacing: -0.5px; }
+#title-block-header .subtitle { font-size: 13pt; color: var(--muted); font-weight: 400; margin: 0 0 30mm; max-width: 140mm; }
+#title-block-header .date { font-size: 10pt; color: var(--muted); }
+#title-block-header .version { font-size: 10pt; color: var(--accent); font-weight: 700; margin: 0 0 1mm; }
+
+/* ---------- Sommaire ---------- */
+nav#TOC { break-after: page; }
+nav#TOC::before { content: "Sommaire"; display: block; font-size: 18pt; font-weight: 700; margin-bottom: 6mm; color: var(--accent); }
+nav#TOC ul { list-style: none; padding-left: 0; margin: 0; }
+nav#TOC > ul > li { margin: 3mm 0 1mm; font-weight: 700; }
+nav#TOC ul ul { padding-left: 6mm; font-weight: 400; }
+nav#TOC ul ul li { margin: 0.6mm 0; }
+nav#TOC ul ul ul { display: none; }
+nav#TOC a { color: var(--ink); text-decoration: none; }
+
+/* ---------- Titres ---------- */
+h1 { font-size: 19pt; color: var(--accent); margin: 0 0 5mm; padding-bottom: 2mm; border-bottom: 2px solid var(--accent); break-before: page; }
+h2 { font-size: 13.5pt; margin: 7mm 0 2.5mm; color: var(--ink); break-after: avoid; }
+h3 { font-size: 11pt; margin: 5mm 0 2mm; color: var(--accent-2); break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+a { color: var(--accent-2); text-decoration: none; }
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; background: var(--soft); padding: 0 2px; border-radius: 3px; }
+
+/* ---------- Tableaux ---------- */
+table { width: 100%; border-collapse: collapse; margin: 3mm 0 4mm; font-size: 8.8pt; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { text-align: left; background: #1e293b; color: #fff; font-weight: 600; padding: 1.6mm 2mm; }
+td { padding: 1.5mm 2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f8fafc; }
+
+/* Fiche prestation : colonne valeur large, lignes hautes pour écrire à la main */
+#fiche-prestation + p + table td { height: 7.5mm; }
+#fiche-prestation + p + table td:first-child { width: 42%; font-weight: 600; }
+
+/* ---------- Encadrés ---------- */
+div.note, div.warning { border-radius: 4px; padding: 2.5mm 4mm; margin: 4mm 0; break-inside: avoid; }
+div.note { background: #eff6ff; border-left: 4px solid var(--accent-2); }
+div.warning { background: #fff7ed; border-left: 4px solid var(--accent); }
+div.warning::before { content: "Attention"; display: block; font-weight: 700; color: var(--accent); margin-bottom: 1mm; }
+div.note > p, div.warning > p { margin: 0.8mm 0; }
+
+/* ---------- Check-lists ---------- */
+div.checklist { border: 1px solid var(--line); border-radius: 4px; padding: 1mm 4mm 2mm; background: #fff; }
+div.checklist ul.task-list, div.checklist ul { list-style: none; padding-left: 1mm; margin: 1mm 0 3mm; }
+div.checklist li { margin: 1.4mm 0; break-inside: avoid; }
+div.checklist input[type="checkbox"] { appearance: none; width: 3.4mm; height: 3.4mm; border: 1.3px solid var(--ink); border-radius: 1px; margin: 0 2mm 0 0; vertical-align: -0.6mm; }
+div.checklist > p > strong { color: var(--accent-2); }
+
+/* ---------- Figures ---------- */
+figure { margin: 4mm 0; break-inside: avoid; text-align: center; }
+figure img { width: 100%; max-height: 120mm; }
+figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 1mm; }
