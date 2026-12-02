@@ -10,6 +10,7 @@ STYLE = f'''  <defs>
     </marker>
     <style>
       .box{{fill:#ffffff;stroke:{NAVY};stroke-width:1.4}}
+      .ours{{fill:#f2f8fb;stroke:{BLUE};stroke-width:1.4;stroke-dasharray:6 4}}
       .atem{{fill:#f1f5f9;stroke:{NAVY};stroke-width:2}}
       .pc{{fill:#e8f6fd;stroke:{BLUE};stroke-width:2}}
       .cloud{{fill:#e7f5f1;stroke:{TEAL};stroke-width:2}}
@@ -60,34 +61,42 @@ def legend(x, y, items):
         o += txt(xx + 36, y + 4, lab)
     return o
 
-# ---------- Branchements ----------
+# ---------- Branchements : notre matériel / ce que fournit le lieu ----------
 b = ''
-b += box(20, 20, 150, 50, 'Source vidéo', ['caméra ou PC orateur'])
-b += box(200, 20, 150, 50, 'Son de la salle', ['console ou micro'])
-# ATEM back panel
-b += f'  <rect class="atem" x="20" y="120" width="440" height="90" rx="10"/>\n'
-b += txt(32, 138, 'ATEM MINI PRO : FACE ARRIÈRE', 'g')
+# Notre matériel (à apporter)
+b += f'  <rect class="ours" x="10" y="105" width="780" height="200" rx="12"/>\n'
+b += txt(24, 123, 'NOTRE MATÉRIEL (À APPORTER)', 'g')
+# Fourni par le lieu : rangée du haut
+b += txt(20, 20, 'FOURNI PAR LE LIEU', 'g')
+b += box(20, 30, 150, 50, 'Source vidéo', ['sortie HDMI (caméra, PC)'])
+b += box(190, 30, 150, 50, 'Son de la salle', ['sortie ligne console / micro'])
+b += box(560, 30, 220, 50, 'Internet', ['prise Ethernet, UDP sortant'], cls='cloud')
+# ATEM, face arrière
+b += f'  <rect class="atem" x="20" y="135" width="440" height="90" rx="10"/>\n'
+b += txt(32, 153, 'ATEM MINI PRO : FACE ARRIÈRE', 'g')
 ports = [('12 V', 52, True), ('ETHERNET', 112, False), ('USB-C', 172, True), ('HDMI OUT', 232, False),
          ('HDMI 1', 292, True), ('2', 332, False), ('3', 357, False), ('4', 382, False),
          ('MIC 1', 422, True)]
 for lab, x, used in ports:
     wdt = 20 if lab in ('2', '3', '4') else 50
-    b += f'  <rect class="{"port" if used else "off"}" x="{x - wdt / 2}" y="160" width="{wdt}" height="30" rx="4"/>\n'
-    b += f'  <text class="{"w" if used else "wo"}" x="{x}" y="179">{lab}</text>\n'
-b += path('M95 70 V95 H292 V160') + txt(298, 110, 'HDMI')
-b += path('M275 70 V85 H422 V160', 'au') + txt(428, 110, 'jack 3,5')
-b += box(20, 250, 90, 46, 'Secteur', ['bloc 12 V'], size=12)
-b += f'  <path d="M52 250 V190" stroke="{GREY}" stroke-width="1.7" fill="none"/>\n'
-# PC
-b += box(510, 120, 270, 90, 'PC LinTO', ['LinTO Live', 'caméra + micro « Blackmagic Design »'], cls='pc', size=15)
-b += path('M172 190 V230 H645 V210') + txt(330, 225, 'USB-C (câble USB 3) : image + son')
-b += box(510, 20, 270, 50, 'Internet', ['câble Ethernet'], cls='cloud')
-b += path('M645 70 V120', 'net', both=True)
-b += box(510, 270, 125, 50, 'Vidéoprojecteur', ['HDMI'], size=12)
-b += box(655, 270, 125, 50, 'Casque', ['retour audio'], size=12)
-b += path('M572 210 V270') + path('M718 210 V270', 'au')
-b += legend(20, 335, [('v', 'vidéo'), ('au', 'audio'), ('net', 'réseau')])
-svg('branchements.svg', 800, 350, b)
+    b += f'  <rect class="{"port" if used else "off"}" x="{x - wdt / 2}" y="175" width="{wdt}" height="30" rx="4"/>\n'
+    b += f'  <text class="{"w" if used else "wo"}" x="{x}" y="194">{lab}</text>\n'
+b += path('M95 80 V92 H292 V175') + txt(298, 128, 'HDMI')
+b += path('M265 80 V99 H422 V175', 'au') + txt(428, 128, 'jack 3,5')
+# PC LinTO
+b += box(510, 135, 270, 90, 'PC LinTO', ['LinTO Live', 'caméra + micro « Blackmagic Design »'], cls='pc', size=15)
+b += path('M172 205 V258 H540 V225') + txt(200, 252, 'USB-C (câble USB 3) : image + son')
+b += path('M670 80 V135', 'net', both=True)
+b += box(585, 245, 120, 45, 'Casque', ['retour audio'], size=12)
+b += path('M645 225 V245', 'au')
+# Fourni par le lieu : rangée du bas
+b += txt(20, 334, 'FOURNI PAR LE LIEU', 'g')
+b += box(20, 342, 130, 46, 'Prise secteur', ['+ notre multiprise'], size=12)
+b += f'  <path d="M52 342 V205" stroke="{GREY}" stroke-width="1.7" fill="none"/>\n'
+b += box(630, 342, 150, 46, 'Vidéoprojecteur', ['entrée HDMI'], size=12)
+b += path('M750 225 V342') + txt(756, 325, 'HDMI')
+b += legend(20, 420, [('v', 'vidéo'), ('au', 'audio'), ('net', 'réseau')])
+svg('branchements.svg', 800, 435, b)
 
 # ---------- Logiciels : LinTO Live (boîte noire) ----------
 b = ''
@@ -108,7 +117,7 @@ svg('logiciel-linto-live.svg', 800, 245, b)
 # ---------- Logiciels : secours OBS ----------
 b = ''
 b += box(10, 260, 130, 60, 'ATEM', ['USB-C'], cls='atem')
-b += f'  <rect class="group" x="160" y="20" width="410" height="330" rx="12"/>\n' + txt(174, 38, 'PC LINTO OU PC DE SECOURS', 'g')
+b += f'  <rect class="group" x="160" y="20" width="410" height="330" rx="12"/>\n' + txt(174, 38, 'PC LINTO', 'g')
 b += box(180, 50, 370, 70, 'Chrome', ['page publique de la session LinTO'], cls='pc')
 b += f'  <rect class="box" x="180" y="150" width="370" height="185" rx="8"/>\n'
 b += f'  <text class="t" x="365" y="170">OBS Studio</text>\n'
