@@ -1,7 +1,7 @@
 # LinTO : prestations
 
-Guide de prestation pour sous-titrer une conférence avec LinTO (ATEM Mini Pro, LinTO Live, secours
-sans LinTO Live, préparation de la transcription et jour J).
+Guide de prestation pour sous-titrer une conférence avec LinTO (matériel et logiciels, branchements,
+préparation la veille, jour J, dépannage, secours, fiche prestation).
 
 - Source éditable : [`src/guide.md`](src/guide.md) (Markdown)
 - PDF généré : [`dist/guide-conference-linto.pdf`](dist/guide-conference-linto.pdf)

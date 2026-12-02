@@ -5,6 +5,7 @@
     </marker>
     <style>
       .box{fill:#ffffff;stroke:#0b1720;stroke-width:1.4}
+      .ours{fill:#f2f8fb;stroke:#4BB9EA;stroke-width:1.4;stroke-dasharray:6 4}
       .atem{fill:#f1f5f9;stroke:#0b1720;stroke-width:2}
       .pc{fill:#e8f6fd;stroke:#4BB9EA;stroke-width:2}
       .cloud{fill:#e7f5f1;stroke:#11977c;stroke-width:2}
